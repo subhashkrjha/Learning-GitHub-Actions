@@ -1,7 +1,10 @@
 name: my-first-workflow
 # to get trigger on every push qin this repo in my branch
-on: push
-
+on: 
+  push:
+    branches:
+      - main
+  
 jobs:
   job1:
     name: JOB1
@@ -11,3 +14,16 @@ jobs:
         run: echo "Hi This is my First GitHub workkflow"
       - name: checking OS Release for GitHub Hosted Runner
         run: cat /etc/os-release
+      - name: Calling sleep
+        run: sleep 20
+   job2:
+    name: JOB2
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checking the Hostname for Runner
+        run: hostname
+      - name: Running Multiple commands
+        run: |
+          echo "Hi from Subhash Kumar Jha"
+          echo "Current time is 'date'"
+          sleep 20
