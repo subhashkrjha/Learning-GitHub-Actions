@@ -1,5 +1,5 @@
 name: my-first-workflow
-# to get trigger on every push qin this repo in my branch
+# to get trigger on every push in this repo in my branch
 on: push
     
 jobs:
@@ -27,14 +27,19 @@ jobs:
   job3:
     name: JOB3
     needs: job1
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
       - name: Job with Single Dependency
         run: sleep 10
+      - name: Checking Runner Info
+        shell: pwsh
+        run: get-computerinfo
   job4:
     name: JOB4
     needs: [job1,job2,job3]
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       -  name: Job for multiple dependencies
          run: sleep 10
+      - name: Checking Runner Info
+        run: sw_vers
