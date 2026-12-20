@@ -1,10 +1,7 @@
 name: my-first-workflow
 # to get trigger on every push qin this repo in my branch
-on: 
-  push:
-    branches:
-      - main
-  
+on: push
+    
 jobs:
   job1:
     name: JOB1
