@@ -13,7 +13,7 @@ jobs:
         run: cat /etc/os-release
       - name: Calling sleep
         run: sleep 20
-   job2:
+  job2:
     name: JOB2
     runs-on: ubuntu-latest
     steps:
