@@ -22,5 +22,5 @@ jobs:
       - name: Running Multiple commands
         run: |
           echo "Hi from Subhash Kumar Jha"
-          echo "Current time is 'date'"
+          echo "Current time is $(date)"
           sleep 20
