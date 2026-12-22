@@ -62,7 +62,23 @@ jobs:
       - name: checking current directory post download
         run: |
           pwd
-          ls -ltr     
-
+          ls -ltr
+  job3:
+    name: JOB3
+    needs: job1
+    runs-on: ubuntu-latest
+    steps:
+      - name: checking current directory
+        run: |
+          pwd
+          ls -ltr
+      - name: Download directory
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: directory_artifacts
+      - name: checking current directory post download
+        run: |
+          pwd
+          ls -ltr
           
         
