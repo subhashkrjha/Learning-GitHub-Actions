@@ -2,6 +2,13 @@ name: my-first-workflow
 # to get trigger on every push in this repo in my branch
 on:
   push:
+    branches:
+      # - dev
+      # - 'feature-*'
+      - main
+  pull_request: 
+    branches: 
+      - main
   
 jobs:
   job1:
@@ -25,27 +32,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: single_file
-          path: ./myartifact.txt
-      - name: Upload from directory
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: directory_artifacts
-          path: artifacts/
-      - name: Upload from multiple paths
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: multiple_paths
-          path: |
-            ./myartifact.txt
-            artifacts/
-      - name: Upload from multiple paths with exclusions
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: multiple_paths_with_exclusions
-          path: |
-            ./myartifact.txt
-            artifacts/
-            !**/hostname.txt
+          path: ./myartifact.txt    
   job2:
     name: JOB2
     needs: job1
@@ -63,52 +50,7 @@ jobs:
         run: |
           pwd
           ls -ltr
-  job3:
-    name: JOB3
-    needs: job1
-    runs-on: ubuntu-latest
-    steps:
-      - name: checking current directory
-        run: |
-          pwd
-          ls -ltr
-      - name: Download directory
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: directory_artifacts
-      - name: checking current directory post download
-        run: |
-          pwd
-          ls -ltr
-  job4:
-    name: JOB4
-    needs: job1
-    runs-on: ubuntu-latest
-    steps:
-      - name: Creating custome folder for download
-        run: |
-          mkdir -p single_file
-          mkdir -p download_directory
-      - name: checking current directory
-        run: |
-          pwd
-          ls -ltr
-      - name: Download single file artifacts
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: single_file
-          path: single_file
-      - name: Download directory
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: directory_artifacts
-          path: download_directory
-      - name: checking current directory post download
-        run: |
-          pwd
-          echo "CHECKING SINGLE FILE DIRECTORY"
-          ls -ltr single_file
-          echo "CHECKING DIRECTORY ARTIFACTS"
-          ls -ltr download_directory
+      - name: Step for PR Demos
+        run: exit 0
           
         
